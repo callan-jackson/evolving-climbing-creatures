@@ -49,20 +49,44 @@ GA parameter tuning and encoding experiments, each measured over 50 generations:
 | `master_evolution.py` / `run_experiments.py` | Experiment entry points |
 | `playback.py` | Replay and visualise an evolved creature |
 | `shapes/` | Mountain meshes (`.obj` / `.urdf`) |
+| `tests/` | Unit tests for genome, motor and fitness logic |
 
 ## Running it
 
 ```bash
 pip install -r requirements.txt
 
-# Run an evolutionary experiment
-python run_experiments.py
+# See the available experiments (population size, morphology, sensor, ...)
+python run_experiments.py --list
 
-# Replay/visualise an evolved creature
-python playback.py
+# Run every experiment, or just one (standard, snake, heavy, control_only, legged, sensor)
+python run_experiments.py
+python run_experiments.py --experiment standard --generations 50
+
+# Replay an evolved creature from a completed run
+python playback.py --file experiment_results/best_ever.csv
+python playback.py --experiment standard --gen 49
 ```
 
-A PyBullet GUI window opens to visualise the simulation. Evolution runs are CPU-intensive and can take a while; runs parallelise across cores automatically.
+Playback needs a creature produced by a prior run (the per-run CSVs are
+generated artefacts, not committed). A PyBullet GUI window opens to
+visualise the simulation. Evolution runs are CPU-intensive and can take a while; runs parallelise across cores automatically.
+
+## Tests
+
+Unit tests cover the parts that are easy to get subtly wrong: the genome
+operators (mutation stays in-bounds, crossover length invariants), the
+sensor-modulated motor, and — most importantly — the stability fitness
+function that resists reward-hacking (a creature that flies and falls must
+not out-score one that climbs and stays).
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The genome and motor tests need only NumPy and run in milliseconds. The
+fitness tests import the simulation module, so they self-skip if PyBullet
+isn't installed.
 
 ## Notes
 
