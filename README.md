@@ -2,7 +2,7 @@
 
 A genetic-algorithm system that evolves virtual creatures to **climb a procedurally generated mountain** inside the PyBullet physics simulator. Starting from random bodies and motor patterns, populations evolve over generations into creatures that can purposefully climb and hold their position — without any hand-designed locomotion.
 
-> University of London CM3020 *Artificial Intelligence* final coursework. Python · PyBullet · NumPy.
+> Python · PyBullet · NumPy — evolutionary computation with a physics engine in the loop.
 
 ![Generation 0 vs evolved creature](results/shot_A.png)
 
