@@ -1,0 +1,24 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      # PyBullet is deliberately not installed here: it compiles from source in
+      # CI and adds minutes to the run. The fitness-function tests detect the
+      # missing simulator and skip themselves; the genome and creature suites
+      # only need NumPy and cover the pure-Python evolutionary logic.
+      - name: Install dependencies
+        run: pip install numpy
+      - name: Run test suite
+        run: python -m unittest discover -s tests -v

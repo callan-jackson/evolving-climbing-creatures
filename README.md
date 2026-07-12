@@ -1,5 +1,7 @@
 # Evolving Mountain-Climbing Creatures
 
+[![Tests](https://github.com/callan-jackson/evolving-climbing-creatures/actions/workflows/tests.yml/badge.svg)](https://github.com/callan-jackson/evolving-climbing-creatures/actions/workflows/tests.yml)
+
 A genetic-algorithm system that evolves virtual creatures to **climb a procedurally generated mountain** inside the PyBullet physics simulator. Starting from random bodies and motor patterns, populations evolve over generations into creatures that can purposefully climb and hold their position — without any hand-designed locomotion.
 
 > Python · PyBullet · NumPy — evolutionary computation with a physics engine in the loop.
