@@ -2,16 +2,16 @@
 
 [![Tests](https://github.com/callan-jackson/evolving-climbing-creatures/actions/workflows/tests.yml/badge.svg)](https://github.com/callan-jackson/evolving-climbing-creatures/actions/workflows/tests.yml)
 
-A genetic-algorithm system that evolves virtual creatures to **climb a procedurally generated mountain** inside the PyBullet physics simulator. Starting from random bodies and motor patterns, populations evolve over generations into creatures that can purposefully climb and hold their position — without any hand-designed locomotion.
+A genetic-algorithm system that evolves virtual creatures to **climb a procedurally generated mountain** inside the PyBullet physics simulator. Starting from random bodies and motor patterns, populations evolve over generations into creatures that can purposefully climb and hold their position, without any hand-designed locomotion.
 
-> Python · PyBullet · NumPy — evolutionary computation with a physics engine in the loop.
+> Python · PyBullet · NumPy. Evolutionary computation with a physics engine in the loop.
 
 ![Generation 0 vs evolved creature](results/shot_A.png)
 
 ## Highlights
 
 - **Reward-hacking-resistant fitness function.** A naive "distance travelled" metric let creatures exploit physics glitches to fling themselves into the air. I designed a stability-based fitness using the *minimum* height over the final second of simulation, so only creatures that climb **and stay stable** score well.
-- **Sensory feedback.** Creatures sense the direction to the peak via the dot product between their heading and the vector to the summit (a normalised −1…+1 signal), which modulates motor output — enabling reactive steering rather than blind oscillation.
+- **Sensory feedback.** Creatures sense the direction to the peak via the dot product between their heading and the vector to the summit (a normalised −1…+1 signal), which modulates motor output, enabling reactive steering rather than blind oscillation.
 - **Robust parallel evaluation.** Fitness evaluations run across processes with per-creature timeouts (`ProcessPoolExecutor`), so a single deadlocked physics simulation can't freeze multi-hour evolutionary runs.
 - **Procedural landscapes.** Terrain is generated from a Gaussian function, so difficulty (steepness, size) can be varied systematically to test generalisation rather than overfitting to one map.
 - **Encoding experiments.** Custom genome variants (constrained "snake" morphology, control-only evolution) isolate how body plan vs. motor control affect climbing performance.
@@ -34,10 +34,10 @@ GA parameter tuning and encoding experiments, each measured over 50 generations:
 
 ## Tech stack
 
-- **Python** — genetic algorithm, genome encoding, experiment harness
-- **PyBullet** — physics simulation and creature embodiment (URDF)
-- **NumPy** — vector maths and fitness computation
-- **Matplotlib / pandas** — experiment analysis and graphs
+- **Python:** genetic algorithm, genome encoding, experiment harness
+- **PyBullet:** physics simulation and creature embodiment (URDF)
+- **NumPy:** vector maths and fitness computation
+- **Matplotlib / pandas:** experiment analysis and graphs
 
 ## Project layout
 
@@ -78,7 +78,7 @@ visualise the simulation. Evolution runs are CPU-intensive and can take a while;
 
 Unit tests cover the parts that are easy to get subtly wrong: the genome
 operators (mutation stays in-bounds, crossover length invariants), the
-sensor-modulated motor, and — most importantly — the stability fitness
+sensor-modulated motor, and, most importantly, the stability fitness
 function that resists reward-hacking (a creature that flies and falls must
 not out-score one that climbs and stays).
 
@@ -92,4 +92,4 @@ isn't installed.
 
 ## Notes
 
-Generated artefacts (thousands of temporary URDF files, raw per-run CSVs, and the demo video) are excluded from the repo — the result graphs in `results/` summarise the experiment data, which can be regenerated from the scripts.
+Generated artefacts (thousands of temporary URDF files, raw per-run CSVs, and the demo video) are excluded from the repo. The result graphs in `results/` summarise the experiment data, which can be regenerated from the scripts.
